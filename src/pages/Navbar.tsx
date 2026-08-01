@@ -47,7 +47,7 @@ export function Navbar() {
         </nav>
 
         <a
-          href="https://drive.google.com/file/d/1x9Lb7zgAi__9goMm7IS5JrAssOL0Sjaw/view?usp=sharing"
+          href="https://drive.google.com/file/d/1KTq4Jw1VlDCwXYfa98fnNRPZxkaNUcOV/view?usp=sharing"
           target="_blank"
           rel="noopener noreferrer"
           className="navbar-cta"
