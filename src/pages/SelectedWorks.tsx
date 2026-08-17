@@ -1,6 +1,8 @@
 import fdtImage from "../assets/fdt.jpg";
 import ciudad from "../assets/Ciudad.jpg"
 import periols from "../assets/periols.jpg"
+import stclaire from "../assets/stclaire.png" 
+
 
 const projects = [
   {
@@ -8,9 +10,9 @@ const projects = [
    
     description:
       "Developed and deployed the website for FDT, a Microsoft Fabric data transformation platform. Presented outcomes to CEO, CTO, and board-level stakeholders.",
-    stack: ["Microsoft Fabric", "React", "Spark"],
+    stack: ["Microsoft Fabric", "React Typescript", "Spark"],
     image: fdtImage,
-    link: "https://fdt.dev",
+    link: "https://dev.fdt.dev",
   },
   {
     title: "Ciudad App",
@@ -18,8 +20,16 @@ const projects = [
     description:
       "Capstone project featured on the official website of Cebu Technological University. A digital website and app for Barangay San Roque that streamlines all healthcare services, appointments, resident medical profiling, and inventory management",
     link: "https://www.ctu.edu.ph/2026/01/ctu-main-ccict-equips-barangay-san-roque-personnel-with-essential-digital-skills/",
-    stack: ["React Typescript", "Django", "PostgreSQL"],
+    stack: ["React Typescript & Native", "Django", "PostgreSQL", "Supabase"],
     image: ciudad,
+  },
+    {
+    title: "St. Claire School of Music & Performing Arts",
+    description:
+    "Developed and deployed a full-stack enrolment website for a Minglanilla performing-arts school. Parents find a program, see class times and tuition, and start Facebook Messenger with a pre-composed enquiry.",
+  stack: ["Next.js", "TypeScript", "PostgreSQL"],
+    link: "https://stclaireschool.vercel.app/",
+    image: stclaire,
   },
   {
     title: "Biometric Recognition System",
