@@ -1,11 +1,11 @@
+import { Link } from "react-router-dom";
+import { ArrowRight, Mail } from "lucide-react";
+
 export function Hero() {
   return (
     <section className="hero-section">
       <div className="hero-container">
-        {/* <div className="hero-badge">
-          <div className="hero-badge-dot" />
-          <span className="hero-badge-text">Available for opportunities</span>
-        </div> */}
+        <p className="hero-greeting">Hi, I'm Kurt Ken Grava</p>
 
         <h1 className="hero-heading">
           <span className="hero-heading-white">Software Engineer</span>
@@ -14,11 +14,28 @@ export function Hero() {
         </h1>
 
         <p className="hero-subtitle">
-          Building scalable web applications with modern technologies and
-          solving real-world problems through clean engineering.
+          {/* Placeholder — update with your own story */}
+          I'm a software engineer from Cebu, Philippines who loves building tools that
+          solve real problems. I pursued software engineering because I wanted to turn
+          ideas into products that people actually use.
         </p>
 
-      
+        <p className="hero-personal">
+          {/* Placeholder — update with your hobbies/interests */}
+          Outside of code, I enjoy playing with my guitar and band, and spending time at
+          tech events and or concerts with friends.
+        </p>
+
+        <div className="hero-actions">
+          <Link to="/projects" className="hero-btn hero-btn--primary">
+            View Projects
+            <ArrowRight size={16} />
+          </Link>
+          <a href="#contact" className="hero-btn hero-btn--outline">
+            <Mail size={16} />
+            Get in Touch
+          </a>
+        </div>
       </div>
     </section>
   );

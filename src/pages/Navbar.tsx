@@ -2,10 +2,11 @@ import { House, Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 
+const RESUME_URL =
+  "https://drive.google.com/file/d/1KTq4Jw1VlDCwXYfa98fnNRPZxkaNUcOV/view?usp=sharing";
+
 const navLinks = [
   { label: "Projects", to: "/projects" },
-  // { label: "Certifications", to: "/certifications" },
-  // { label: "Tech Stack", to: "/tech-stack" },
   { label: "Experience", to: "/experience" },
 ];
 
@@ -47,7 +48,7 @@ export function Navbar() {
         </nav>
 
         <a
-          href="https://drive.google.com/file/d/1KTq4Jw1VlDCwXYfa98fnNRPZxkaNUcOV/view?usp=sharing"
+          href={RESUME_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="navbar-cta"
@@ -78,7 +79,7 @@ export function Navbar() {
             </Link>
           ))}
           <a
-            href="https://drive.google.com/file/d/1x9Lb7zgAi__9goMm7IS5JrAssOL0Sjaw/view?usp=sharing"
+            href={RESUME_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="navbar-mobile-link navbar-mobile-cta"
