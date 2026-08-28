@@ -22,8 +22,7 @@ export function Hero() {
 
         <p className="hero-personal">
           {/* Placeholder — update with your hobbies/interests */}
-          Outside of code, I enjoy playing with my guitar and band, and spending time at
-          tech events and or concerts with friends.
+          Outside of work, I enjoy playing guitar with my band and attending tech events and concerts with friends.
         </p>
 
         <div className="hero-actions">
