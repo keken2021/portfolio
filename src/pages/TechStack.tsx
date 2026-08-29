@@ -29,11 +29,7 @@ function SkillPill({ label }: { label: string }) {
 
 export function TechStack() {
   return (
-    <section
-      className="tech-arsenal-section"
-      style={{ ["--tech-bg" as string]: `url(${codesBg})` }}
-    >
-      <div className="tech-arsenal-overlay" aria-hidden="true" />
+    <section className="tech-arsenal-section">
       <div className="tech-arsenal-container">
         <div className="tech-arsenal-header">
           <h2 className="tech-arsenal-title">Technical Arsenal</h2>
@@ -112,7 +108,7 @@ export function TechStack() {
           </div>
         </div>
       </div>
-      
+
     </section>
   );
 }
