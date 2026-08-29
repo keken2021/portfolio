@@ -1,16 +1,24 @@
 const journeyItems = [
+   {
+    period: "September 2026",
+    role: "Associate Software Engineer",
+    company: "Ray Business Technologies",
+    description:
+      "",
+    isCurrent: true,
+  },
   {
-    period: "Jan 2026 - June 2026",
+    period: "Jan 2026 - July 2026",
     role: "IT Intern",
     company: "Ray Business Technologies",
     description:
       "Spearheading modern application development using .NET and React stacks, focusing on enterprise-scale solutions.",
-    isCurrent: true,
+    isCurrent: false,
   },
   {
     period: "2024 - 2025",
     role: "Full Stack Projects & Development",
-    company: "Independent/Enterprise Collaborations",
+    company: "",
     description:
       "Designed and delivered high-impact systems like Ciudad App and other side projects, focusing on efficiency and user satisfaction.",
     isCurrent: false,

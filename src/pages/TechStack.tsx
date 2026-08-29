@@ -1,4 +1,5 @@
 
+import codesBg from "../assets/codes.jpg";
 
 const FrontendIcon = () => (
   <svg width="24" height="19" viewBox="0 0 24 19" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -28,7 +29,11 @@ function SkillPill({ label }: { label: string }) {
 
 export function TechStack() {
   return (
-    <section className="tech-arsenal-section">
+    <section
+      className="tech-arsenal-section"
+      style={{ ["--tech-bg" as string]: `url(${codesBg})` }}
+    >
+      <div className="tech-arsenal-overlay" aria-hidden="true" />
       <div className="tech-arsenal-container">
         <div className="tech-arsenal-header">
           <h2 className="tech-arsenal-title">Technical Arsenal</h2>

@@ -24,7 +24,8 @@ const socials = [
 
 export function Footer() {
     return (
-        <footer id="contact" className="footer">
+        
+       <footer id="contact" className="footer">
             <div className="footer-container">
 
                 {/* CTA Block */}

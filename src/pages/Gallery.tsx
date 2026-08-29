@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
 const imageModules = import.meta.glob<string>("../assets/gallery/*.{jpg,jpeg,png,webp}", {
@@ -8,7 +8,7 @@ const imageModules = import.meta.glob<string>("../assets/gallery/*.{jpg,jpeg,png
 
 function formatAlt(path: string, index: number): string {
   const name = path.split("/").pop()?.replace(/\.[^.]+$/, "") ?? "";
-  if (/^\d+_/.test(name)) return `Event photo ${index + 1}`;
+  if (/^\d+_n?$/.test(name) || /^\d+$/.test(name)) return `Event photo ${index + 1}`;
   return name.replace(/[-_]/g, " ");
 }
 
@@ -20,69 +20,174 @@ export function Gallery() {
           src,
           alt: formatAlt(path, index),
         }))
-        .sort((a, b) => a.alt.localeCompare(b.alt)),
+        .sort((a, b) => a.src.localeCompare(b.src)),
     []
   );
 
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [focusIndex, setFocusIndex] = useState(0);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [maxVisibleOffset, setMaxVisibleOffset] = useState(3);
 
-  const closeLightbox = useCallback(() => setActiveIndex(null), []);
+  useEffect(() => {
+    const updateVisibleRange = () => {
+      const width = window.innerWidth;
+      if (width <= 480) setMaxVisibleOffset(1);
+      else if (width <= 768) setMaxVisibleOffset(2);
+      else setMaxVisibleOffset(3);
+    };
 
-  const showPrev = useCallback(() => {
-    setActiveIndex((current) =>
+    updateVisibleRange();
+    window.addEventListener("resize", updateVisibleRange);
+    return () => window.removeEventListener("resize", updateVisibleRange);
+  }, []);
+
+  const goPrev = useCallback(() => {
+    setFocusIndex((i) => (i - 1 + images.length) % images.length);
+  }, [images.length]);
+
+  const goNext = useCallback(() => {
+    setFocusIndex((i) => (i + 1) % images.length);
+  }, [images.length]);
+
+  const closeLightbox = useCallback(() => setLightboxIndex(null), []);
+
+  const lightboxPrev = useCallback(() => {
+    setLightboxIndex((current) =>
       current === null ? null : (current - 1 + images.length) % images.length
     );
   }, [images.length]);
 
-  const showNext = useCallback(() => {
-    setActiveIndex((current) =>
+  const lightboxNext = useCallback(() => {
+    setLightboxIndex((current) =>
       current === null ? null : (current + 1) % images.length
     );
   }, [images.length]);
 
   useEffect(() => {
-    if (activeIndex === null) return;
+    if (images.length === 0) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeLightbox();
-      if (event.key === "ArrowLeft") showPrev();
-      if (event.key === "ArrowRight") showNext();
+      if (lightboxIndex !== null) {
+        if (event.key === "Escape") closeLightbox();
+        if (event.key === "ArrowLeft") lightboxPrev();
+        if (event.key === "ArrowRight") lightboxNext();
+        return;
+      }
+
+      if (event.key === "ArrowLeft") goPrev();
+      if (event.key === "ArrowRight") goNext();
     };
 
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [
+    images.length,
+    lightboxIndex,
+    closeLightbox,
+    lightboxPrev,
+    lightboxNext,
+    goPrev,
+    goNext,
+  ]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKeyDown);
     };
-  }, [activeIndex, closeLightbox, showNext, showPrev]);
+  }, [lightboxIndex]);
 
   return (
     <section id="gallery" className="gallery-section">
       <div className="gallery-container">
-        <div className="gallery-header">
+        <div className="gallery-header gallery-header--centered">
           <h2 className="gallery-title">Life & Events</h2>
           <p className="gallery-subtitle">
-            {/* Placeholder — update with your own description */}
-            Snapshots from college, events that shaped my journey
-            as a developer.
+            Snapshots from college, events that shaped my journey as a developer.
           </p>
         </div>
 
         {images.length > 0 ? (
-          <div className="gallery-grid">
-            {images.map((image, index) => (
+          <>
+            <div className="coverflow" aria-roledescription="carousel">
+              <div className="coverflow-stage">
+                {images.map((image, index) => {
+                  let offset = index - focusIndex;
+                  const half = Math.floor(images.length / 2);
+                  if (offset > half) offset -= images.length;
+                  if (offset < -half) offset += images.length;
+
+                  const abs = Math.abs(offset);
+                  if (abs > maxVisibleOffset) return null;
+
+                  const isActive = offset === 0;
+
+                  return (
+                    <button
+                      key={image.src}
+                      type="button"
+                      className={`coverflow-card${isActive ? " coverflow-card--active" : ""}`}
+                      style={
+                        {
+                          "--offset": offset,
+                          "--abs": abs,
+                          zIndex: 20 - abs,
+                        } as CSSProperties
+                      }
+                      onClick={() => {
+                        if (isActive) setLightboxIndex(index);
+                        else setFocusIndex(index);
+                      }}
+                      aria-label={
+                        isActive ? `Open ${image.alt}` : `Focus ${image.alt}`
+                      }
+                      aria-current={isActive ? "true" : undefined}
+                    >
+                      <img
+                        src={image.src}
+                        alt={image.alt}
+                        className="coverflow-image"
+                        loading="lazy"
+                        draggable={false}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="coverflow-controls">
               <button
-                key={image.src}
                 type="button"
-                className="gallery-item"
-                onClick={() => setActiveIndex(index)}
-                aria-label={`View ${image.alt}`}
+                className="coverflow-nav-btn"
+                onClick={goPrev}
+                aria-label="Previous photo"
               >
-                <img src={image.src} alt={image.alt} className="gallery-image" loading="lazy" />
+                <ChevronLeft size={20} />
               </button>
-            ))}
-          </div>
+              <button
+                type="button"
+                className="coverflow-nav-btn"
+                onClick={goNext}
+                aria-label="Next photo"
+              >
+                <ChevronRight size={20} />
+              </button>
+            </div>
+
+            <div className="coverflow-dots" aria-hidden="true">
+              {images.map((_, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  className={`coverflow-dot${index === focusIndex ? " coverflow-dot--active" : ""}`}
+                  onClick={() => setFocusIndex(index)}
+                  tabIndex={-1}
+                />
+              ))}
+            </div>
+          </>
         ) : (
           <p className="gallery-empty">
             Add photos to <code>src/assets/gallery</code> and they will appear here
@@ -91,7 +196,7 @@ export function Gallery() {
         )}
       </div>
 
-      {activeIndex !== null && images[activeIndex] && (
+      {lightboxIndex !== null && images[lightboxIndex] && (
         <div
           className="gallery-lightbox"
           role="dialog"
@@ -115,7 +220,7 @@ export function Gallery() {
                 className="gallery-lightbox-nav gallery-lightbox-nav--prev"
                 onClick={(event) => {
                   event.stopPropagation();
-                  showPrev();
+                  lightboxPrev();
                 }}
                 aria-label="Previous image"
               >
@@ -126,7 +231,7 @@ export function Gallery() {
                 className="gallery-lightbox-nav gallery-lightbox-nav--next"
                 onClick={(event) => {
                   event.stopPropagation();
-                  showNext();
+                  lightboxNext();
                 }}
                 aria-label="Next image"
               >
@@ -136,8 +241,8 @@ export function Gallery() {
           )}
 
           <img
-            src={images[activeIndex].src}
-            alt={images[activeIndex].alt}
+            src={images[lightboxIndex].src}
+            alt={images[lightboxIndex].alt}
             className="gallery-lightbox-image"
             onClick={(event) => event.stopPropagation()}
           />

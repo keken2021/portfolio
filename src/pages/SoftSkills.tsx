@@ -49,13 +49,14 @@ const skills = [
 
 export function SoftSkills(): JSX.Element {
   return (
+    <section className="soft-skills-section">
     <div className="soft-skills-container">
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-[Geist,sans-serif]">
         {skills.map((skill, index) => (
           <div
             key={index}
-            className="bg-[#1c1c1e] rounded-lg sm:rounded-xl lg:rounded-2xl p-4 sm:p-5 flex flex-col gap-3 min-h-[160px] sm:min-h-[180px]"
+            className="soft-skill-card rounded-lg sm:rounded-xl lg:rounded-2xl p-4 sm:p-5 flex flex-col gap-3 min-h-[160px] sm:min-h-[180px]"
           >
             <span
               className={skill.highlight ? "text-white" : "text-white"}
@@ -78,5 +79,6 @@ export function SoftSkills(): JSX.Element {
         ))}
       </div>
     </div>
+    </section>
   );
 }
