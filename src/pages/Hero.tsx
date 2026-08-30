@@ -46,9 +46,9 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="hero-image-wrapper">
+        {/* <div className="hero-image-wrapper">
           <img src={avatar} alt="Kurt Ken Grava" className="hero-image" />
-        </div>
+        </div> */}
       </div>
     </section>
   );
