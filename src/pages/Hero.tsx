@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Mail } from "lucide-react";
-import avatar from "../assets/file.png";
 import cityBg from "../assets/bldg.jpg";
 
 export function Hero() {
