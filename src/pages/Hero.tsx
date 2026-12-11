@@ -15,14 +15,14 @@ export function Hero() {
           <p className="hero-greeting">Hi, I'm Kurt Ken Grava</p>
 
           <h1 className="hero-heading">
-            <span className="hero-heading-white">Software Engineer</span>
+            <span className="hero-heading-white">Software Developer</span>
             <br />
             <span className="hero-heading-muted">Architecture Driven.</span>
           </h1>
 
           <p className="hero-subtitle">
-            I'm a software engineer from Cebu, Philippines who loves building
-            tools that solve real problems. I pursued software engineering
+            I'm a software developer from Cebu, Philippines who loves building
+            tools that solve real problems. I pursued software development
             because I wanted to turn ideas into products that people actually
             use.
           </p>

@@ -18,7 +18,7 @@ export const projects: Project[] = [
       "Developed and deployed the website for FDT, a Microsoft Fabric data transformation platform. Presented outcomes to CEO, CTO, and board-level stakeholders.",
     stack: ["Microsoft Fabric", "React Typescript", "Spark"],
     image: fdtImage,
-    link: "https://dev.fdt.dev",
+    link: "https://fdt.dev",
   },
   {
     title: "Ciudad App",
