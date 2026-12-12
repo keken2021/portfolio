@@ -8,7 +8,7 @@ import { Gallery } from "./Gallery";
 
 export function Index() {
   return (
-    <div className="bg-background text-foreground relative noise-overlay">
+    <div className="page">
       <Hero />
       <SoftSkills />
       <ProjectsPreview />

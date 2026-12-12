@@ -99,11 +99,11 @@ export function Gallery() {
   }, [lightboxIndex]);
 
   return (
-    <section id="gallery" className="gallery-section">
-      <div className="gallery-container">
-        <div className="gallery-header gallery-header--centered">
-          <h2 className="gallery-title">Life & Events</h2>
-          <p className="gallery-subtitle">
+    <section id="gallery" className="section gallery-section" aria-labelledby="gallery-title">
+      <div className="container gallery-container">
+        <div className="section-head section-head--center">
+          <h2 id="gallery-title" className="section-title">Life & Events</h2>
+          <p className="section-sub">
             Snapshots from college, events that shaped my journey as a developer.
           </p>
         </div>
@@ -166,6 +166,13 @@ export function Gallery() {
               >
                 <ChevronLeft size={20} />
               </button>
+              <span className="coverflow-count" aria-live="polite">
+                {String(focusIndex + 1).padStart(2, "0")}
+                <span className="coverflow-count-total">
+                  {" / "}
+                  {String(images.length).padStart(2, "0")}
+                </span>
+              </span>
               <button
                 type="button"
                 className="coverflow-nav-btn"

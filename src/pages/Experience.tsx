@@ -1,10 +1,9 @@
 const journeyItems = [
-   {
+  {
     period: "September 2026",
-    role: "Associate Software Engineer",
+    role: "Software Application Developer",
     company: "Ray Business Technologies",
-    description:
-      "",
+    description: "",
     isCurrent: true,
   },
   {
@@ -42,33 +41,35 @@ const journeyItems = [
 
 export default function Experience() {
   return (
-    <section className="journey-section">
-      <div className="journey-container">
-        <h2 className="journey-heading">Professional Journey</h2>
+    <section className="section section--page journey-section" aria-labelledby="journey-title">
+      <div className="container">
+        <div className="section-head">
+          <h1 id="journey-title" className="section-title section-title--page">
+            Professional Journey
+          </h1>
+        </div>
 
-        <div className="journey-timeline">
-          {journeyItems.map((item, index) => (
-            <div key={index} className="journey-item">
-              <div className="journey-item-content">
-                <span className="journey-period">{item.period}</span>
-                <div className="journey-role-group">
-                  <p className="journey-role">{item.role}</p>
-                </div>
-                <div className="journey-company-group">
-                  <p className="journey-company">{item.company}</p>
-                </div>
+        <ol className="journey-timeline">
+          {journeyItems.map((item) => (
+            <li
+              key={`${item.period}-${item.role}`}
+              className={`journey-item ${item.isCurrent ? "journey-item--current" : ""}`}
+            >
+              <span className="journey-period">{item.period}</span>
+              <span className="journey-dot" aria-hidden="true" />
+              <div className="journey-body">
+                <h2 className="journey-role">
+                  {item.role}
+                  {item.isCurrent && <span className="journey-badge">Current</span>}
+                </h2>
+                {item.company && <p className="journey-company">{item.company}</p>}
                 {item.description && (
-                  <div className="journey-description-wrapper">
-                    <p className="journey-description">{item.description}</p>
-                  </div>
+                  <p className="journey-description">{item.description}</p>
                 )}
               </div>
-              <div className={`journey-dot ${item.isCurrent ? "journey-dot--active" : ""}`}>
-                {item.isCurrent && <div className="journey-dot-glow" />}
-              </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
